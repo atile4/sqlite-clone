@@ -6,7 +6,12 @@ typedef enum {
     META_UNRECOGNIZED_COMMAND
 } MetaCommandResult;
 
-typedef enum {PREPARE_SUCCESS, PREPARE_UNRECOGNIZED_STATEMENT, PREPARE_SYNTAX_ERROR } PrepareResult;
+typedef enum {
+    PREPARE_SUCCESS, 
+    PREAPRE_NEGATIVE_ID,
+    PREPARE_UNRECOGNIZED_STATEMENT, 
+    PREPARE_SYNTAX_ERROR, 
+    PREPARE_STRING_TOO_LONG } PrepareResult;
 
 MetaCommandResult do_meta_command(InputBuffer* input_buffer) {
     if (strcmp(input_buffer->buffer, ".exit") == 0) {

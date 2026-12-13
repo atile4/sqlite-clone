@@ -25,6 +25,12 @@ int main() {
         switch (prepare_statement(input_buffer, &statement)) {
             case (PREPARE_SUCCESS):
                 break;
+            case (PREAPRE_NEGATIVE_ID):
+                printf("ID must be positive.\n");
+                continue;
+            case (PREPARE_STRING_TOO_LONG):
+                printf("String is too long.\n");
+                continue;
             case (PREPARE_SYNTAX_ERROR):
                 printf("Syntax error. Could not parse statement.\n");
                 continue;
@@ -38,7 +44,7 @@ int main() {
                 printf("Executed.\n");
                 break;
             case (EXECUTE_TABLE_FULL):
-                printf("Error:Table full.\n");
+                printf("Error: Table full.\n");
                 break;
         }
     }
