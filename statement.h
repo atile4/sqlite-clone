@@ -1,6 +1,3 @@
-#include "rows.h"
-#include <string.h>
-
 typedef enum { STATEMENT_INSERT, STATEMENT_SELECT } StatementType;
 
 typedef struct {
