@@ -5,11 +5,12 @@
 #include <errno.h>
 
 // file imports
+#include "declarations.h"
 #include "inputBuffer.h"
 #include "constants.h"
-#include "structs.h"
 #include "pager.h"
 #include "cursor.h"
+#include "Node.h"
 #include "table.h"
 #include "rows.h"
 #include "commands.h"
