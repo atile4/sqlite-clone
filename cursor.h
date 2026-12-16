@@ -4,7 +4,16 @@ void cursor_advance(Cursor* cursor) {
     
     cursor->cell_num += 1;
     if (cursor->cell_num >= (*leaf_node_num_cells(node))) {
-        cursor->end_of_table = true;
+        // advance to next leaf node
+        uint32_t next_page_num = *leaf_node_next_leaf(node);
+        if (next_page_num == 0) {
+            // this was rightmost leaf
+            cursor->end_of_table = true;
+        }
+        else {
+            cursor->page_num = next_page_num;
+            cursor->cell_num = 0;
+        }
     }
 }
 
