@@ -66,8 +66,11 @@ typedef struct {
 
 typedef enum {
     EXECUTE_TABLE_FULL,
-    EXECUTE_SUCCESS
+    EXECUTE_SUCCESS,
+    EXECUTE_DUPLICATE_KEY
 } ExecuteResult;
+
+typedef enum { NODE_INTERNAL, NODE_LEAF } NodeType;
 
 ssize_t getline(char** lineptr, size_t* n, FILE* stream);
 
@@ -86,6 +89,20 @@ uint32_t* leaf_node_key(void* node, uint32_t cell_num);
 void* leaf_node_value(void* node, uint32_t cell_num);
 void initialize_leaf_node(void* node);
 void leaf_node_insert(Cursor* cursor, uint32_t key, Row* value);
+void leaf_node_split_and_insert(Cursor* cursor, uint32_t key, Row* value);
+bool is_node_root(void* node);
+void set_node_root(void* node, bool is_root);
+uint32_t get_unused_page_num(Pager* pager);
+uint32_t get_node_max_key(void* node);
+void create_new_root(Table* table, uint32_t right_child_page_num);
+uint32_t* internal_node_num_keys(void* node);
+uint32_t* internal_node_right_child(void* node);
+uint32_t* internal_node_cell(void* node, uint32_t cell_num);
+uint32_t* internal_node_child(void* node, uint32_t child_num);
+uint32_t* internal_node_key(void* node, uint32_t key_num);
+void initialize_internal_node(void* node);
+NodeType get_node_type(void* node);
+void set_node_type(void* node, NodeType type);
 
 void cursor_advance(Cursor* cursor);
 void* cursor_value(Cursor* cursor);
@@ -100,8 +117,8 @@ Table* db_open(const char* filename);
 void db_close(Table* table);
 
 MetaCommandResult do_meta_command(InputBuffer* input_buffer, Table* table);
-void print_constants(void);
-void print_leaf_node(void* node);
+void print_constants();
+void print_tree(Pager* pager, uint32_t page_num, uint32_t indentation_level);
 
 PrepareResult prepare_insert(InputBuffer* input_buffer, Statement* statement);
 PrepareResult prepare_statement(InputBuffer* input_buffer, Statement* statement);
